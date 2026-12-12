@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My Growth Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf7f1; --card:#ffffff; --ink:#1c1a26; --mute:#6c6878; --faint:#9a95a5; --line:#e8e1d6; --rule:#ece5da;
+  --mg:#e8268a; --mg-soft:#fde4f1; --gd:#f4b41a; --gd-soft:#fff3d4; --gd-ink:#8a5a00;
+  --tl:#0f9b8e; --tl-soft:#dff4f1; --bl:#3a6fd8; --bl-soft:#e6eefc;
+  --ok:#1d8a4a; --ok-soft:#e2f5e9; --bad:#d23a2e; --bad-soft:#fde7e4;
+  --side:#1c1a26; --side-ink:#f4efe8; --side-mute:#a7a1b3; --side-hover:#2a2736;
+  --r:18px; --shadow:0 1px 2px rgb(28 26 38/.04),0 6px 22px rgb(28 26 38/.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.01em}
+.hand{font-family:Caveat,"Bradley Hand",cursive;font-weight:700;color:var(--mg)}
+:focus-visible{outline:3px solid var(--mg);outline-offset:2px;border-radius:8px}
+
+/* layout */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside.side{background:var(--side);color:var(--side-ink);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 8px 20px}
+.logo .dot{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--mg),var(--gd));display:grid;place-items:center;font-weight:900;color:#fff;font-size:15px}
+.logo b{display:block;font-weight:800;font-size:15px;line-height:1.1}
+.logo small{color:var(--side-mute);font-size:12px}
+.nav{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:12px;color:var(--side-mute);font-weight:600;font-size:14.5px}
+.nav:hover{background:var(--side-hover);color:var(--side-ink)}
+.nav[aria-current=page]{background:var(--side-hover);color:#fff}
+.nav[aria-current=page] .ico{color:var(--mg)}
+.nav:focus-visible{outline:3px solid var(--mg)}
+.ico{width:20px;height:20px;display:inline-grid;place-items:center;flex:0 0 20px}
+.ico svg{width:19px;height:19px}
+.nav .cnt{margin-left:auto;font-size:11px;font-weight:700;background:#353142;color:var(--side-ink);padding:1px 8px;border-radius:10px}
+.nav .cnt:empty{display:none}
+.sidefoot{margin-top:auto;background:var(--side-hover);border-radius:14px;padding:14px}
+.sidefoot small{display:block;color:var(--side-mute);font-size:12px}
+.sidefoot strong{display:block;font-size:14px;margin:2px 0 8px}
+.mini{height:7px;border-radius:9px;background:#3b3748;overflow:hidden}
+.mini i{display:block;height:100%;background:linear-gradient(90deg,var(--mg),var(--gd));border-radius:9px}
+
+main{min-width:0;padding:26px clamp(16px,3.5vw,44px) 110px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:clamp(26px,3.4vw,36px);font-weight:900;line-height:1.05}
+.top .who{color:var(--mute);font-size:14px;margin-top:6px}
+.top .who b{color:var(--ink)}
+.top .for{font-family:Caveat,cursive;font-size:24px;color:var(--mg);line-height:1.1;margin-top:4px}
+.updated{font-size:12px;color:var(--faint);font-weight:600}
+
+.banner{background:var(--gd-soft);border:1.5px solid #f2d68a;color:#5c3e00;border-radius:14px;padding:12px 16px;margin:0 0 20px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.banner b{color:var(--gd-ink)}
+.note{font-size:12.5px;color:var(--faint);margin:14px 2px 0}
+
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 12px;flex-wrap:wrap}
+.sec-h h2{font-size:20px;font-weight:800}
+.sec-h p{margin:0;color:var(--mute);font-size:13.5px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.tcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.tcard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgb(28 26 38/.05),0 12px 30px rgb(28 26 38/.08)}
+.tcard:focus-visible{outline:3px solid var(--mg);outline-offset:2px}
+.pic{aspect-ratio:16/10;background:#f1ebe2;position:relative;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tile{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+.tile span{display:block;font-family:Caveat,cursive;text-transform:none;letter-spacing:0;font-size:22px;font-weight:700;opacity:.92}
+.tile.instagram{background:linear-gradient(135deg,#f9a03f,#e8268a 55%,#8b3dd8)}
+.tile.tiktok{background:linear-gradient(135deg,#1c1a26,#3d2a4f 60%,#e8268a)}
+.tile.youtube{background:linear-gradient(135deg,#f06a4a,#d23a2e)}
+.tile.reddit{background:linear-gradient(135deg,#ff8a3d,#f4b41a)}
+.tile.x{background:linear-gradient(135deg,#1c1a26,#55506a)}
+.tile.web,.tile.other{background:linear-gradient(135deg,#0f9b8e,#f4b41a)}
+.pic .badges{position:absolute;top:10px;left:10px;display:flex;gap:6px}
+.tbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tbody h3{font-size:16px;font-weight:800;line-height:1.3}
+.why{color:var(--mute);font-size:13.5px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#f4efe7;color:var(--ink)}
+.chip.stat b{font-weight:900}
+.chip.stat span{color:var(--mute);font-weight:600}
+.lane{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.lane.reach{background:var(--mg-soft);color:var(--mg)}
+.lane.trust{background:var(--tl-soft);color:var(--tl)}
+.lane.sell{background:var(--gd-soft);color:var(--gd-ink)}
+.early{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff}
+.status{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#f1ece4;color:var(--mute);white-space:nowrap}
+.status.picked,.status.filmed{background:var(--bl-soft);color:var(--bl)}
+.status.scripted,.status.posted{background:var(--ok-soft);color:var(--ok)}
+.status.dropped{background:#eeeae4;color:var(--faint);text-decoration:line-through}
+.status.to-film{background:var(--gd-soft);color:var(--gd-ink)}
+
+/* goal */
+.kpis{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.kpi{padding:18px 20px}
+.kpi small{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.kpi .big{font-size:38px;font-weight:900;line-height:1.1;margin-top:4px}
+.kpi .big span{font-size:16px;color:var(--mute);font-weight:700}
+.bar{height:12px;border-radius:999px;background:var(--rule);overflow:hidden;margin:12px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mg),var(--gd));border-radius:999px}
+.kpi p{margin:4px 0 0;color:var(--mute);font-size:13px}
+.spark{margin-top:8px;width:100%;height:64px}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;gap:12px;align-items:flex-start;padding:12px 18px;border-top:1px solid var(--rule)}
+.list li:first-child{border-top:0}
+.list .num{flex:0 0 26px;height:26px;border-radius:9px;background:var(--mg-soft);color:var(--mg);font-weight:900;display:grid;place-items:center;font-size:13px}
+.runs .r{padding:14px 18px;border-top:1px solid var(--rule);display:grid;grid-template-columns:110px 70px 1fr;gap:12px;align-items:baseline}
+.runs .r:first-child{border-top:0}
+.runs .r b{font-weight:800}
+.runs .r code{font-size:12px;color:var(--mute);background:#f6f1ea;padding:1px 6px;border-radius:6px}
+
+/* ideas */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{border:1.5px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer}
+.fbtn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.irow{display:grid;grid-template-columns:1fr auto;gap:10px 16px;padding:14px 18px;border-top:1px solid var(--rule);align-items:start}
+.irow:first-child{border-top:0}
+.irow h3{font-size:15px;font-weight:800}
+.irow p{margin:3px 0 0;color:var(--mute);font-size:13.5px}
+.irow .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.irow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.irow.dropped h3,.irow.dropped p{opacity:.5}
+.link{all:unset;cursor:pointer;color:var(--mg);font-weight:700;font-size:12.5px;text-decoration:underline;text-underline-offset:3px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.mg{background:var(--mg);border-color:var(--mg);color:#fff}
+.btn.sm{padding:4px 11px;font-size:12px;border-width:1.5px}
+.btn.ghost{border-color:var(--line)}
+.btn svg{width:15px;height:15px}
+
+/* table */
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:800;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.skip{font-weight:800;padding:2px 9px;border-radius:999px;font-size:12.5px}
+.skip.good{background:var(--ok-soft);color:var(--ok)}
+.skip.bad{background:var(--bad-soft);color:var(--bad)}
+.verdict{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.verdict.keep{color:var(--ok)}.verdict.kill{color:var(--bad)}
+
+/* empty */
+.empty{background:var(--card);border:1.5px dashed #dccfbd;border-radius:var(--r);padding:34px 24px;text-align:center}
+.empty .hand{font-size:28px}
+.empty p{color:var(--mute);margin:6px auto 14px;max-width:460px}
+.prompt{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;font-size:14.5px;text-align:left;flex-wrap:wrap;justify-content:center}
+.prompt q{quotes:"\201C" "\201D"}
+.prompt .btn{border-color:#fff;background:transparent;color:#fff}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgb(28 26 38/.38);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(620px,100%);background:var(--paper);z-index:21;overflow-y:auto;box-shadow:-12px 0 40px rgb(28 26 38/.18);display:flex;flex-direction:column}
+.scrim[hidden],.drawer[hidden]{display:none}
+.dhead{position:sticky;top:0;background:rgba(251,247,241,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:10px;z-index:1}
+.dhead .sp{margin-right:auto;display:flex;gap:6px;flex-wrap:wrap}
+.x{all:unset;cursor:pointer;width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.x:hover{background:#efe8dd}
+.x:focus-visible{outline:3px solid var(--mg)}
+.dbody{padding:20px 22px 40px;display:flex;flex-direction:column;gap:16px}
+.dbody h2{font-size:24px;font-weight:900;line-height:1.2}
+.dbody .pic{border-radius:16px;border:1px solid var(--line)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.box h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:800}
+.box p{margin:0}
+.hook{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.hook .hh{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.hook .pat{font-size:12px;font-weight:800;color:var(--mg);background:var(--mg-soft);padding:3px 10px;border-radius:999px}
+.hook .lab{font-weight:900;margin-right:4px}
+.hook dl{margin:0;display:grid;grid-template-columns:70px 1fr;gap:4px 10px;font-size:14px}
+.hook dt{color:var(--mute);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.hook dd{margin:0}
+.hook dd.say{font-weight:600}
+.body ol{margin:0;padding-left:20px}
+.body li{margin:4px 0}
+.checkq{display:flex;flex-direction:column;gap:10px}
+.checkq div{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.checkq .tick{width:24px;height:24px;border-radius:8px;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-weight:900}
+.checkq b{display:block;font-size:13.5px}
+.checkq span{color:var(--mute);font-size:14px}
+.dacts{display:flex;gap:8px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:13.5px;z-index:40;box-shadow:0 8px 24px rgb(0 0 0/.2)}
+.toast[hidden]{display:none}
+
+.tabbar{display:none}
+.fail{max-width:560px;margin:14vh auto;text-align:center;padding:30px}
+.fail .hand{font-size:40px}
+.fail code{background:var(--ink);color:#fff;padding:10px 14px;border-radius:12px;display:inline-block;margin-top:10px;font-family:inherit;font-weight:700}
+
+@media (max-width:900px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis .kpi:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  aside.side{display:none}
+  main{padding:18px 16px 100px}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--side);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+  .tabbar .nav{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px;border-radius:10px}
+  .tabbar .nav .cnt{display:none}
+  .runs .r{grid-template-columns:1fr auto}
+  .runs .r .rn{grid-column:1/-1}
+  .irow{grid-template-columns:1fr}
+  .irow .acts{justify-content:flex-start}
+  .hook dl{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="Details"></div>
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.ENGINE_DATA;
+  var root = document.getElementById("root");
+
+  /* ---------- tiny helpers (all text goes in via textContent, so data is never parsed as HTML) ---------- */
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      var v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    return el;
+  }
+  function add(el, c) {
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { add(el, x); }); return; }
+    el.appendChild(typeof c === "object" ? c : document.createTextNode(String(c)));
+  }
+  function s(v) { return v == null ? "" : String(v); }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  function safeUrl(u) { u = s(u).trim(); return /^https:\/\//i.test(u) ? u : ""; }
+  function safeImg(u) { u = s(u).trim(); if (!u) return ""; if (/^https:\/\//i.test(u)) return u; if (/^[\w\-./ ]+\.(jpe?g|png|webp|gif)$/i.test(u) && u.indexOf("..") < 0) return u; return ""; }
+  function num(n) { n = Number(n); return isFinite(n) ? n.toLocaleString("en-US") : "?"; }
+  function fmtDate(d) {
+    d = s(d); var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d); if (!m) return d;
+    var dt = new Date(+m[1], +m[2] - 1, +m[3]);
+    return dt.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  }
+  function laneChip(l) { l = s(l).toLowerCase(); if (!/^(reach|trust|sell)$/.test(l)) return null; return h("span", { class: "lane " + l, text: l }); }
+  function statusChip(st) { st = s(st) || "new"; return h("span", { class: "status " + st.replace(/\s+/g, "-"), text: st }); }
+
+  var ICONS = {
+    goal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+    trending: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2.2-4.8C9.5 10 10 11.5 11 12c0-3 0-6 1-9z"/></svg>',
+    ideas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
+    scripts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+    filmed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>',
+    close: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+  };
+  function icon(n) { var sp = h("span", { class: "ico", "aria-hidden": "true" }); sp.innerHTML = ICONS[n] || ""; return sp; }
+
+  /* ---------- toast + copy (works on file:// too) ---------- */
+  var toastT;
+  function toast(msg) { var t = document.getElementById("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 1800); }
+  function fallbackCopy(text) {
+    var ta = h("textarea", { "aria-hidden": "true", style: "position:fixed;top:-1000px;left:-1000px;opacity:0" });
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove(); toast(ok ? "Copied" : "Couldn't copy. Select the text and copy it by hand.");
+  }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast("Copied"); }, function () { fallbackCopy(text); });
+    } else fallbackCopy(text);
+  }
+
+  /* ---------- broken data file ---------- */
+  if (!D || typeof D !== "object") {
+    root.appendChild(h("div", { class: "fail" },
+      h("div", { class: "hand", text: "Hmm, nothing to show yet" }),
+      h("p", { text: "Your data file didn't load. In Claude type:" }),
+      h("code", { text: "Fix my engine data file." }),
+      h("p", { class: "note", text: "Make sure dashboard.html and data.js sit together in the engine folder." })));
+    return;
+  }
+
+  /* ---------- your own status changes (kept on this computer only) ---------- */
+  var LS = "brand-os-status-v1", local = {};
+  try { local = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { local = {}; }
+  function getStatus(item, def) { return local[item.id] || item.status || def; }
+  function setStatus(id, st) { local[id] = st; try { localStorage.setItem(LS, JSON.stringify(local)); } catch (e) {} render(); toast("Saved on this computer"); }
+
+  var brand = D.brand || {}, goal = D.goal || {};
+  var trending = arr(D.trending), ideas = arr(D.ideas), scripts = arr(D.scripts), filmed = arr(D.filmed), runs = arr(D.runs), watch = arr(D.watch);
+  var hasBrand = !!(brand.name || brand.niche || brand.handle);
+
+  var PROMPTS = {
+    onboarding: "Run my brand onboarding.",
+    engine: "Run my growth engine.",
+    ideas: "Turn this week's trends into 20 ideas for my ideal viewer.",
+    scripts: "Script my top 3 ideas, 3 hooks each.",
+    review: "Run my weekly review."
+  };
+  function empty(title, text, prompt, extra) {
+    return h("div", { class: "empty" },
+      h("div", { class: "hand", text: title }),
+      h("p", { text: text }),
+      h("div", { class: "prompt" }, h("span", null, "In Claude, type: ", h("q", { text: prompt })),
+        h("button", { class: "btn sm", type: "button", onclick: function () { copy(prompt); } }, icon("copy"), "Copy")),
+      extra ? h("p", { class: "note", text: extra }) : null);
+  }
+
+  /* ---------- views ---------- */
+  var VIEWS = [
+    { id: "goal", label: "Goal" },
+    { id: "trending", label: "Trending", count: function () { return trending.length; } },
+    { id: "ideas", label: "Ideas", count: function () { return ideas.filter(function (i) { return getStatus(i, "new") !== "dropped"; }).length; } },
+    { id: "scripts", label: "Scripts", count: function () { return scripts.length; } },
+    { id: "filmed", label: "Filmed", count: function () { return filmed.length; } }
+  ];
+  var current = (location.hash || "").replace("#", "");
+  if (!VIEWS.some(function (v) { return v.id === current; })) current = "goal";
+  var laneFilter = "all";
+
+  function go(id) { current = id; try { history.replaceState(null, "", "#" + id); } catch (e) {} render(); window.scrollTo(0, 0); }
+
+  function navButtons() {
+    return VIEWS.map(function (v) {
+      var c = v.count ? v.count() : "";
+      return h("button", { class: "nav", type: "button", "aria-current": current === v.id ? "page" : null, onclick: function () { go(v.id); } },
+        icon(v.id), h("span", { class: "lbl", text: v.label }), h("span", { class: "cnt", text: c ? String(c) : "" }));
+    });
+  }
+
+  function pct() {
+    var f = Number(goal.followers), t = Number(goal.target);
+    if (!(f >= 0) || !(t > 0)) return null;
+    return Math.max(0, Math.min(100, Math.round(f / t * 100)));
+  }
+
+  function render() {
+    root.innerHTML = "";
+    var p = pct();
+    var side = h("aside", { class: "side", "aria-label": "Sections" },
+      h("div", { class: "logo" }, h("div", { class: "dot", text: "OS" }), h("div", null, h("b", { text: "My Brand OS" }), h("small", { text: "Growth Engine" }))),
+      navButtons(),
+      h("div", { class: "sidefoot" },
+        h("small", { text: "Road to " + (goal.target ? num(goal.target) : "your goal") }),
+        h("strong", { text: goal.followers != null ? num(goal.followers) + " followers" : "Set your goal" }),
+        h("div", { class: "mini" }, h("i", { style: "width:" + (p || 0) + "%" })),
+        h("small", { text: p != null ? p + "% there" : "Run your onboarding" })));
+
+    var top = h("div", { class: "top" },
+      h("div", null,
+        h("h1", { text: hasBrand ? (s(brand.name) || "My brand") : "My Growth Engine" }),
+        hasBrand ? h("div", { class: "who" }, brand.handle ? h("b", { text: s(brand.handle) }) : null, brand.niche ? (brand.handle ? " · " : "") + s(brand.niche) : null) : null,
+        brand.personFor ? h("div", { class: "for", text: s(brand.personFor) }) : null),
+      D.updated ? h("div", { class: "updated", text: "Updated " + fmtDate(D.updated) }) : null);
+
+    var main = h("main", { id: "main" });
+    if (D.sample) main.appendChild(h("div", { class: "banner", role: "note" }, h("span", { "aria-hidden": "true", text: "✨" }),
+      h("span", null, h("b", { text: "This is SAMPLE data (a yoga teacher) " }), "so you can see how it works. Your own appears after you run your onboarding and growth engine.")));
+    main.appendChild(top);
+    var view = { goal: viewGoal, trending: viewTrending, ideas: viewIdeas, scripts: viewScripts, filmed: viewFilmed }[current]();
+    main.appendChild(view);
+    main.appendChild(h("p", { class: "note", text: "Claude's file (engine/data.js) is the source of truth. Buttons you click here are only remembered on this computer. Refresh the page after Claude updates your engine." }));
+
+    root.appendChild(h("div", { class: "app" }, side, main));
+    root.appendChild(h("nav", { class: "tabbar", "aria-label": "Sections" }, navButtons()));
+  }
+
+  /* Goal */
+  function sparkline(hist) {
+    hist = arr(hist).filter(function (x) { return x && isFinite(Number(x.f)); });
+    if (hist.length < 2) return null;
+    var W = 300, H = 64, pad = 6, vals = hist.map(function (x) { return Number(x.f); });
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals); if (mx === mn) mx = mn + 1;
+    var pts = vals.map(function (v, i) { return [pad + i * (W - 2 * pad) / (vals.length - 1), H - pad - (v - mn) / (mx - mn) * (H - 2 * pad)]; });
+    var d = pts.map(function (q, i) { return (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); }).join(" ");
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("class", "spark"); svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Followers over time: " + num(vals[0]) + " to " + num(vals[vals.length - 1]));
+    var defs = document.createElementNS(NS, "defs"), g = document.createElementNS(NS, "linearGradient");
+    g.setAttribute("id", "sg"); g.setAttribute("x1", "0"); g.setAttribute("x2", "0"); g.setAttribute("y1", "0"); g.setAttribute("y2", "1");
+    [["0", "#e8268a", ".25"], ["1", "#e8268a", "0"]].forEach(function (st) { var e = document.createElementNS(NS, "stop"); e.setAttribute("offset", st[0]); e.setAttribute("stop-color", st[1]); e.setAttribute("stop-opacity", st[2]); g.appendChild(e); });
+    defs.appendChild(g); svg.appendChild(defs);
+    var area = document.createElementNS(NS, "path"); area.setAttribute("d", d + " L" + pts[pts.length - 1][0] + " " + H + " L" + pts[0][0] + " " + H + " Z"); area.setAttribute("fill", "url(#sg)"); svg.appendChild(area);
+    var line = document.createElementNS(NS, "path"); line.setAttribute("d", d); line.setAttribute("fill", "none"); line.setAttribute("stroke", "#e8268a"); line.setAttribute("stroke-width", "2.5"); line.setAttribute("stroke-linejoin", "round"); line.setAttribute("vector-effect", "non-scaling-stroke"); svg.appendChild(line);
+    return svg;
+  }
+
+  function viewGoal() {
+    var wrap = h("div");
+    if (!hasBrand && goal.followers == null) {
+      wrap.appendChild(empty("Let's set you up first", "Your goal, your ideal viewer and your posting days come from your onboarding.", PROMPTS.onboarding, "Attach your homework and Day 1 worksheet downloads, or say \"I haven't done the homework\"."));
+      return wrap;
+    }
+    var p = pct(), hist = arr(goal.history), first = hist.length ? Number(hist[0].f) : null;
+    var grew = first != null && goal.followers != null ? Number(goal.followers) - first : null;
+    wrap.appendChild(h("div", { class: "kpis" },
+      h("div", { class: "card kpi" },
+        h("small", { text: "Followers" }),
+        h("div", { class: "big" }, goal.followers != null ? num(goal.followers) : "?", goal.target ? h("span", { text: " / " + num(goal.target) }) : null),
+        p != null ? h("div", { class: "bar", role: "progressbar", "aria-valuenow": p, "aria-valuemin": 0, "aria-valuemax": 100 }, h("i", { style: "width:" + p + "%" })) : null,
+        h("p", { text: (p != null ? p + "% of the way" : "") + (goal.targetDate ? " · goal date " + fmtDate(goal.targetDate) : "") + (goal.asOf ? " · as of " + fmtDate(goal.asOf) : "") }),
+        sparkline(hist),
+        grew != null && hist.length > 1 ? h("p", { text: (grew >= 0 ? "+" : "") + num(grew) + " since " + fmtDate(hist[0].d) }) : null),
+      h("div", { class: "card kpi" }, h("small", { text: "Reels a week" }), h("div", { class: "big", text: goal.reelsPerWeek != null ? s(goal.reelsPerWeek) : "?" }),
+        h("p", { text: arr(brand.postingDays).length ? "Posting on " + arr(brand.postingDays).join(", ") : "Pick your posting days in onboarding" })),
+      h("div", { class: "card kpi" }, h("small", { text: "Script length" }), h("div", { class: "big", style: "font-size:24px;margin-top:10px", text: s(brand.scriptLength) || "?" }),
+        h("p", { text: "Ideas ready: " + ideas.filter(function (i) { return /^(new|picked)$/.test(getStatus(i, "new")); }).length + " · Scripts to film: " + scripts.filter(function (x) { return getStatus(x, "to film") === "to film"; }).length }))));
+
+    if (brand.viewer || brand.lanes) {
+      wrap.appendChild(h("div", { class: "sec-h" }, h("h2", { text: "Who you're for" })));
+      var g = h("div", { class: "grid" });
+      if (brand.viewer) g.appendChild(h("div", { class: "card box" }, h("h4", { text: "Your ideal viewer" }), h("p", { text: s(brand.viewer) })));
+      ["reach", "trust", "sell"].forEach(function (l) { if (brand.lanes && brand.lanes[l]) g.appendChild(h("div", { class: "card box" }, h("h4", null, laneChip(l)), h("p", { style: "margin-top:6px", text: s(brand.lanes[l]) }))); });
+      wrap.appendChild(g);
+    }
+
+    wrap.appendChild(h("div", { class: "sec-h" }, h("h2", { text: "This week" }), h("p", { text: "Your to-do list" })));
+    var todo = arr(goal.todo);
+    wrap.appendChild(todo.length ? h("ul", { class: "card list" }, todo.map(function (t, i) { return h("li", null, h("span", { class: "num", text: String(i + 1) }), h("span", { text: s(t) })); }))
+      : h("div", { class: "card box" }, h("p", { class: "why", text: "Nothing on the list yet. Claude adds to it after each step." })));
+
+    wrap.appendChild(h("div", { class: "sec-h" }, h("h2", { text: "Last engine runs" }), h("p", { text: "Full notes live in engine/runs" })));
+    wrap.appendChild(runs.length ? h("div", { class: "card runs" }, runs.slice(0, 3).map(function (r) {
+      return h("div", { class: "r" }, h("b", { text: fmtDate(r.date) }), h("span", { text: s(r.cost) || "?" }),
+        h("span", { class: "rn" }, s(r.note), r.file ? h("span", null, " ", h("code", { text: "engine/" + s(r.file) })) : null));
+    })) : empty("No runs yet", "Your engine looks for what's taking off in your niche right now.", PROMPTS.engine));
+    return wrap;
+  }
+
+  /* Trending */
+  function pic(item) {
+    var src = item.source || {}, plat = s(src.platform).toLowerCase() || "web";
+    var known = /^(instagram|tiktok|youtube|reddit|x|web)$/.test(plat) ? plat : "other";
+    var label = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", reddit: "Reddit", x: "X", web: "Web" }[plat] || (s(src.platform) || "Source");
+    var box = h("div", { class: "pic" });
+    function tile() { return h("div", { class: "tile " + known }, h("div", null, label, src.author ? h("span", { text: s(src.author) }) : null)); }
+    var img = safeImg(src.image);
+    if (img) {
+      var im = h("img", { src: img, alt: "Picture of the original post" + (src.author ? " by " + s(src.author) : ""), loading: "lazy", referrerpolicy: "no-referrer" });
+      im.addEventListener("error", function () { im.replaceWith(tile()); });
+      box.appendChild(im);
+    } else box.appendChild(tile());
+    return box;
+  }
+  function statChips(stats) { return h("div", { class: "chips" }, arr(stats).slice(0, 4).map(function (st) { return h("span", { class: "chip stat" }, h("b", { text: s(st && st.v) }), h("span", { text: s(st && st.k) })); })); }
+
+  function trendCard(t) {
+    var p = pic(t), badges = h("div", { class: "badges" }, laneChip(t.lane), t.early ? h("span", { class: "early", text: "Early" }) : null);
+    p.appendChild(badges);
+    return h("button", { class: "tcard", type: "button", "aria-label": "Open trend: " + s(t.title), onclick: function () { openTrend(t.id); } },
+      p, h("div", { class: "tbody" }, h("h3", { text: s(t.title) }), statChips(t.stats), t.why ? h("p", { class: "why", text: s(t.why) }) : null));
+  }
+
+  function viewTrending() {
+    var wrap = h("div");
+    if (!trending.length) { wrap.appendChild(empty("Nothing trending yet", "Your growth engine finds posts in your niche that are doing far better than usual, from the last 72 hours.", PROMPTS.engine)); return wrap; }
+    var dates = []; trending.forEach(function (t) { var d = s(t.runDate); if (dates.indexOf(d) < 0) dates.push(d); });
+    dates.sort().reverse();
+    dates.forEach(function (d, i) {
+      var items = trending.filter(function (t) { return s(t.runDate) === d; });
+      wrap.appendChild(h("div", { class: "sec-h" }, h("h2", { text: i === 0 ? "Latest run" + (d ? " · " + fmtDate(d) : "") : fmtDate(d) || "Earlier" }),
+        i === 0 ? h("p", { text: "Tap a card for 3 hooks and the original post" }) : null));
+      wrap.appendChild(h("div", { class: "grid" }, items.map(trendCard)));
+    });
+    if (watch.length) {
+      wrap.appendChild(h("div", { class: "sec-h" }, h("h2", { text: "Watch list" }), h("p", { text: "Not a trend yet. Keep an eye on these." })));
+      wrap.appendChild(h("ul", { class: "card list" }, watch.map(function (w) { return h("li", null, h("span", { class: "num", text: "👀", "aria-hidden": "true" }), h("span", { text: s(w) })); })));
+    }
+    return wrap;
+  }
+
+  function hookBlock(k, i) {
+    var text = [k.screen ? "On screen: " + s(k.screen) : "", k.say ? "Say: " + s(k.say) : "", k.frame ? "First frame: " + s(k.frame) : ""].filter(Boolean).join("\n");
+    return h("div", { class: "hook" },
+      h("div", { class: "hh" }, h("span", null, h("span", { class: "lab", text: "Hook " + (s(k.label) || String.fromCharCode(65 + i)) }), k.pattern ? h("span", { class: "pat", text: s(k.pattern) }) : null),
+        h("button", { class: "btn sm ghost", type: "button", onclick: function () { copy(text); } }, icon("copy"), "Copy")),
+      h("dl", null,
+        k.frame ? [h("dt", { text: "Frame 0" }), h("dd", { text: s(k.frame) })] : null,
+        k.screen ? [h("dt", { text: "On screen" }), h("dd", { text: s(k.screen) })] : null,
+        k.say ? [h("dt", { text: "Say" }), h("dd", { class: "say", text: s(k.say) })] : null));
+  }
+
+  /* drawer */
+  var lastFocus = null;
+  function openDrawer(heads, content) {
+    var d = document.getElementById("drawer"), sc = document.getElementById("scrim");
+    lastFocus = document.activeElement;
+    d.innerHTML = "";
+    var closeBtn = h("button", { class: "x", type: "button", "aria-label": "Close", onclick: closeDrawer }); closeBtn.innerHTML = ICONS.close;
+    d.appendChild(h("div", { class: "dhead" }, h("div", { class: "sp" }, heads), closeBtn));
+    d.appendChild(h("div", { class: "dbody" }, content));
+    d.hidden = false; sc.hidden = false; d.scrollTop = 0; closeBtn.focus();
+  }
+  function closeDrawer() {
+    document.getElementById("drawer").hidden = true; document.getElementById("scrim").hidden = true;
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e) {}
+  }
+  document.getElementById("scrim").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !document.getElementById("drawer").hidden) closeDrawer(); });
+
+  function openTrend(id) {
+    var t = trending.filter(function (x) { return x.id === id; })[0];
+    if (!t) { toast("That trend isn't in your last 3 runs any more"); return; }
+    var src = t.source || {}, url = safeUrl(src.url);
+    openDrawer([laneChip(t.lane), t.early ? h("span", { class: "early", text: "Early" }) : null, t.runDate ? h("span", { class: "status", text: fmtDate(t.runDate) }) : null], [
+      h("h2", { text: s(t.title) }),
+      pic(t),
+      h("div", { class: "dacts" },
+        url ? h("a", { class: "btn primary", href: url, target: "_blank", rel: "noopener noreferrer" }, "Open original", icon("ext")) : null,
+        src.author ? h("span", { class: "chip", text: "From " + s(src.author) }) : null),
+      statChips(t.stats),
+      t.signal ? h("div", { class: "box" }, h("h4", { text: "Why it counts as trending" }), h("p", { text: s(t.signal) })) : null,
+      t.why ? h("div", { class: "box" }, h("h4", { text: "Why it's working" }), h("p", { text: s(t.why) })) : null,
+      t.angle ? h("div", { class: "box", style: "background:var(--mg-soft);border-color:#f7c6df" }, h("h4", { text: "Your angle" }), h("p", { style: "font-weight:600", text: s(t.angle) })) : null,
+      arr(t.hooks).length ? h("div", { class: "sec-h", style: "margin:8px 0 0" }, h("h2", { text: "3 hooks to try" })) : null,
+      arr(t.hooks).map(hookBlock),
+      h("p", { class: "note", text: "Make it your own: same idea, your niche, your voice. Never copy the original video." })
+    ]);
+  }
+
+  /* Ideas */
+  function viewIdeas() {
+    var wrap = h("div");
+    if (!ideas.length) { wrap.appendChild(empty("No ideas yet", trending.length ? "You have trends. Turn them into ideas made for your ideal viewer." : "Run your growth engine first, then turn the trends into ideas.", trending.length ? PROMPTS.ideas : PROMPTS.engine)); return wrap; }
+    wrap.appendChild(h("div", { class: "sec-h" }, h("h2", { text: "Your ideas" }),
+      h("div", { class: "filters", role: "group", "aria-label": "Filter by lane" }, ["all", "reach", "trust", "sell"].map(function (l) {
+        return h("button", { class: "fbtn", type: "button", "aria-pressed": laneFilter === l ? "true" : "false", onclick: function () { laneFilter = l; render(); }, text: l === "all" ? "All" : l[0].toUpperCase() + l.slice(1) });
+      }))));
+    var list = ideas.filter(function (i) { return laneFilter === "all" || s(i.lane).toLowerCase() === laneFilter; });
+    var order = { picked: 0, "new": 1, scripted: 2, dropped: 3 };
+    list = list.slice().sort(function (a, b) { return (order[getStatus(a, "new")] || 1) - (order[getStatus(b, "new")] || 1); });
+    if (!list.length) { wrap.appendChild(h("div", { class: "card box" }, h("p", { class: "why", text: "No ideas in this lane yet." }))); return wrap; }
+    wrap.appendChild(h("div", { class: "card" }, list.map(function (i) {
+      var st = getStatus(i, "new");
+      var acts = [];
+      if (st !== "picked" && st !== "scripted") acts.push(h("button", { class: "btn sm", type: "button", onclick: function () { setStatus(i.id, "picked"); } }, "Pick"));
+      if (st === "picked") acts.push(h("button", { class: "btn sm ghost", type: "button", onclick: function () { setStatus(i.id, "new"); } }, "Unpick"));
+      if (st !== "dropped") acts.push(h("button", { class: "btn sm ghost", type: "button", onclick: function () { setStatus(i.id, "dropped"); } }, "Drop"));
+      else acts.push(h("button", { class: "btn sm ghost", type: "button", onclick: function () { setStatus(i.id, "new"); } }, "Bring back"));
+      var tr = i.fromTrend ? trending.filter(function (t) { return t.id === i.fromTrend; })[0] : null;
+      return h("div", { class: "irow" + (st === "dropped" ? " dropped" : "") },
+        h("div", null, h("h3", { text: s(i.title) }), i.angle ? h("p", { text: s(i.angle) }) : null,
+          h("div", { class: "meta" }, laneChip(i.lane), statusChip(st), i.format ? h("span", { class: "chip", text: s(i.format) }) : null,
+            tr ? h("button", { class: "link", type: "button", onclick: function () { openTrend(tr.id); } }, "From trend: " + s(tr.title)) : (i.fromTrend ? h("span", { class: "chip", text: "From an older trend" }) : h("span", { class: "chip", text: "Your own idea" })))),
+        h("div", { class: "acts" }, acts));
+    })));
+    var picked = ideas.filter(function (i) { return getStatus(i, "new") === "picked"; }).length;
+    wrap.appendChild(h("p", { class: "note", text: picked ? "Tell Claude which ones you picked, e.g. \"Script ideas " + ideas.filter(function (i) { return getStatus(i, "new") === "picked"; }).map(function (i) { return s(i.id).replace(/^i/, ""); }).slice(0, 3).join(", ") + ", 3 hooks each.\"" : "Pick the ideas you love, then ask Claude to script them." }));
+    return wrap;
+  }
+
+  /* Scripts */
+  var SNEXT = { "to film": "filmed", "filmed": "posted", "posted": "to film" };
+  function scriptText(x) {
+    var out = [s(x.title), ""];
+    arr(x.hooks).forEach(function (k, i) { out.push("HOOK " + (s(k.label) || String.fromCharCode(65 + i)) + (k.pattern ? " (" + s(k.pattern) + ")" : "")); if (k.frame) out.push("First frame: " + s(k.frame)); if (k.screen) out.push("On screen: " + s(k.screen)); if (k.say) out.push("Say: " + s(k.say)); out.push(""); });
+    if (arr(x.body).length) { out.push("BODY"); arr(x.body).forEach(function (l) { out.push(s(l)); }); out.push(""); }
+    if (x.cta) out.push("CALL TO ACTION: " + s(x.cta));
+    if (x.payoff) out.push("BY SECOND 4: " + s(x.payoff));
+    return out.join("\n");
+  }
+  function viewScripts() {
+    var wrap = h("div");
+    if (!scripts.length) { wrap.appendChild(empty("No scripts yet", ideas.length ? "Pick your favourite ideas and get them scripted, with 3 hooks each to test as trial reels." : "Get ideas first, then script the best ones.", ideas.length ? PROMPTS.scripts : PROMPTS.ideas)); return wrap; }
+    wrap.appendChild(h("div", { class: "sec-h" }, h("h2", { text: "Ready to film" }), h("p", { text: "Tap a script to see all 3 hooks" })));
+    wrap.appendChild(h("div", { class: "grid" }, scripts.map(function (x) {
+      var st = getStatus(x, "to film");
+      return h("button", { class: "tcard", type: "button", "aria-label": "Open script: " + s(x.title), onclick: function () { openScript(x.id); } },
+        h("div", { class: "tbody" },
+          h("div", { class: "chips" }, laneChip(x.lane), statusChip(st)),
+          h("h3", { text: s(x.title) }),
+          arr(x.hooks)[0] && arr(x.hooks)[0].say ? h("p", { class: "why", text: "“" + s(arr(x.hooks)[0].say) + "”" }) : null,
+          h("div", { class: "chips" }, x.length ? h("span", { class: "chip", text: s(x.length) }) : null, x.format ? h("span", { class: "chip", text: s(x.format) }) : null,
+            h("span", { class: "chip", text: arr(x.hooks).length + " hooks" }))));
+    })));
+    return wrap;
+  }
+  function openScript(id) {
+    var x = scripts.filter(function (q) { return q.id === id; })[0]; if (!x) return;
+    var st = getStatus(x, "to film"), ck = x.check || {};
+    var idea = x.ideaId ? ideas.filter(function (i) { return i.id === x.ideaId; })[0] : null;
+    openDrawer([laneChip(x.lane), statusChip(st), x.length ? h("span", { class: "chip", text: s(x.length) }) : null], [
+      h("h2", { text: s(x.title) }),
+      idea && idea.angle ? h("p", { class: "why", text: s(idea.angle) }) : null,
+      h("div", { class: "dacts" },
+        h("button", { class: "btn primary", type: "button", onclick: function () { copy(scriptText(x)); } }, icon("copy"), "Copy whole script"),
+        h("button", { class: "btn", type: "button", onclick: function () { setStatus(x.id, SNEXT[st] || "filmed"); openScript(x.id); } }, "Mark as " + (SNEXT[st] || "filmed"))),
+      x.payoff ? h("div", { class: "box", style: "background:var(--gd-soft);border-color:#f2d68a" }, h("h4", { text: "On screen by second 4" }), h("p", { text: s(x.payoff) })) : null,
+      h("div", { class: "sec-h", style: "margin:6px 0 0" }, h("h2", { text: "3 hooks, same body" }), h("p", { text: "Post each as a trial reel, about 5 hours apart" })),
+      arr(x.hooks).map(hookBlock),
+      arr(x.body).length ? h("div", { class: "box body" }, h("h4", { text: "The body" }), h("ol", null, arr(x.body).map(function (l) { return h("li", { text: s(l) }); }))) : null,
+      x.cta ? h("div", { class: "box", style: "background:var(--mg-soft);border-color:#f7c6df" }, h("h4", { text: "Call to action" }), h("p", { style: "font-weight:700", text: s(x.cta) })) : null,
+      (ck.who || ck.do || ck.more) ? h("div", { class: "box" }, h("h4", { text: "Before I post: 3 questions" }), h("div", { class: "checkq" },
+        [["who", "Who is it for, and will it genuinely help them?"], ["do", "What can they DO after this that they couldn't before?"], ["more", "What makes them want to come back for more?"]].map(function (q) {
+          return h("div", null, h("span", { class: "tick", text: ck[q[0]] ? "✓" : "?" }), h("div", null, h("b", { text: q[1] }), h("span", { text: s(ck[q[0]]) || "Not answered yet" })));
+        }))) : null,
+      x.format ? h("p", { class: "note", text: "Format: " + s(x.format) }) : null
+    ]);
+  }
+
+  /* Filmed */
+  function ratio(f) {
+    if (f.ratio) return s(f.ratio);
+    var v = Number(f.views), fl = Number(f.followersThen);
+    return v >= 0 && fl > 0 ? (v / fl).toFixed(1) + "x" : "?";
+  }
+  function viewFilmed() {
+    var wrap = h("div");
+    var posted = scripts.filter(function (x) { return /^(filmed|posted)$/.test(getStatus(x, "to film")); });
+    if (!filmed.length) {
+      wrap.appendChild(empty("Nothing logged yet", "Once your reels have been up for 48 hours, screenshot their insights and Claude logs the numbers here: views ÷ followers, skip rate, keep or kill.", PROMPTS.review, "Attach your insights screenshots to the message."));
+    } else {
+      wrap.appendChild(h("div", { class: "sec-h" }, h("h2", { text: "How your reels did" }), h("p", { text: "Skip rate under 50% = reach. Keep what works, kill what doesn't." })));
+      wrap.appendChild(h("div", { class: "card tablewrap" }, h("table", null,
+        h("thead", null, h("tr", null, ["Reel", "Posted", "Views", "Followers then", "Views ÷ followers", "Skip rate", "Verdict"].map(function (c) { return h("th", { scope: "col", text: c }); }))),
+        h("tbody", null, filmed.map(function (f) {
+          var sk = parseFloat(s(f.skip)), cls = isFinite(sk) ? (sk < 50 ? "good" : "bad") : "";
+          var vd = s(f.verdict).toLowerCase();
+          return h("tr", null,
+            h("td", null, h("b", { text: s(f.title) }), f.note ? h("small", { text: s(f.note) }) : null),
+            h("td", { class: "n", text: fmtDate(f.posted) }),
+            h("td", { class: "n", text: f.views != null ? num(f.views) : "?" }),
+            h("td", { class: "n", text: f.followersThen != null ? num(f.followersThen) : "?" }),
+            h("td", { class: "n" }, h("b", { text: ratio(f) })),
+            h("td", { class: "n" }, f.skip ? h("span", { class: "skip " + cls, text: s(f.skip) }) : "?"),
+            h("td", null, vd ? h("span", { class: "verdict " + vd, text: vd }) : "?"));
+        })))));
+    }
+    if (posted.length) {
+      wrap.appendChild(h("div", { class: "sec-h" }, h("h2", { text: "Filmed or posted, waiting for numbers" })));
+      wrap.appendChild(h("ul", { class: "card list" }, posted.map(function (x) { return h("li", null, statusChip(getStatus(x, "to film")), h("span", { text: s(x.title) })); })));
+    }
+    return wrap;
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
