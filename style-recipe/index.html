@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Brand Intensive · Reference Reel → Style Recipe</title>
+<meta name="description" content="Give Claude 2-3 reels whose editing style you love. Get back a style recipe and a brief you can paste into any editor.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf7f1; --card:#ffffff; --ink:#1c1a26; --mute:#6c6878; --line:#e8e1d6;
+  --mg:#e8268a; --mg-soft:#fde4f1; --gd:#f4b41a; --gd-soft:#fff3d4; --cy:#0fb5d1;
+  --rule:#ece5da;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:16px;line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 80px}
+a{color:var(--mg)}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(251,247,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:820px;margin:0 auto;padding:10px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar .brand{font-weight:800;font-size:14px;letter-spacing:.02em;margin-right:auto}
+.bar .brand span{color:var(--mg)}
+.btn{font:inherit;font-weight:700;font-size:13px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--ink);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn.big{font-size:18px;padding:16px 30px;background:var(--mg);border-color:var(--mg);color:#fff;box-shadow:0 10px 24px rgba(232,38,138,.25)}
+
+/* hero */
+.hero{padding:56px 0 28px;position:relative}
+.kicker{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mg);background:var(--mg-soft);padding:6px 12px;border-radius:999px}
+h1{font-weight:900;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:18px 0 12px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--mg)}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--mg);font-size:28px;line-height:1.1}
+.lede{font-size:18px;color:#3b3846;max-width:620px}
+.cta{margin:28px 0 6px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+
+/* steps */
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 26px;margin:22px 0;position:relative;break-inside:avoid-page}
+.step .num{position:absolute;top:-16px;left:22px;background:var(--ink);color:#fff;font-weight:900;font-size:14px;padding:6px 14px;border-radius:999px}
+.step h2{font-size:24px;font-weight:800;margin:6px 0 4px;letter-spacing:-.01em}
+.step .time{font-size:13px;font-weight:700;color:var(--mg)}
+.step p{margin:10px 0}
+h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:26px 0 6px;font-weight:800}
+
+ol.how{list-style:none;padding:0;margin:14px 0;counter-reset:s}
+ol.how li{counter-increment:s;position:relative;padding:14px 0 14px 52px;border-top:1px solid var(--rule)}
+ol.how li:first-child{border-top:none}
+ol.how li::before{content:counter(s);position:absolute;left:0;top:14px;width:34px;height:34px;border-radius:50%;background:var(--mg-soft);color:var(--mg);font-weight:900;display:grid;place-content:center}
+ol.how b.t{display:block;font-size:17px;font-weight:800}
+.path{font-weight:700;background:#f6f1e9;border-radius:8px;padding:1px 7px;font-size:14px;white-space:nowrap}
+
+/* prompts */
+.prompt{border:1.5px solid var(--line);border-radius:16px;padding:16px 16px 14px;margin:14px 0;background:#fffdfa;display:flex;gap:14px;align-items:flex-start}
+.prompt .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;display:grid;place-content:center}
+.prompt .body{flex:1;min-width:0}
+.prompt .lbl{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.prompt .txt{font-size:19px;font-weight:700;line-height:1.35;margin:4px 0 0}
+.prompt .copy{flex:0 0 auto;align-self:center}
+.prompt .copy.done{background:var(--mg);border-color:var(--mg);color:#fff}
+
+/* skills */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.sk{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fffdfa}
+.sk b{display:block;font-weight:800;font-size:15px;color:var(--mg)}
+.sk span{font-size:14.5px;color:#3b3846}
+
+.tip{background:var(--gd-soft);border-radius:14px;padding:12px 16px;font-size:15px;margin:14px 0}
+.tip b{color:#8a5a00}
+.pill{display:inline-block;background:var(--mg-soft);color:var(--mg);font-weight:800;padding:1px 9px;border-radius:999px;font-size:14px}
+
+/* faq */
+details{border-top:1px solid var(--rule);padding:12px 0}
+details:first-of-type{border-top:none}
+summary{font-weight:800;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mg);font-weight:900;font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:8px 0 2px;color:#3b3846}
+
+.final{background:var(--ink);color:#fff;border-color:var(--ink)}
+.final h2{color:#fff}
+.final .num{background:var(--mg)}
+.final ul{margin:10px 0;padding-left:20px}
+.final li{margin:6px 0}
+
+.sign{text-align:center;margin:44px 0 0}
+.sign .hand{font-size:40px}
+.sign p{color:var(--mute);font-size:14px;margin:4px 0}
+
+/* mobile */
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .step{padding:26px 18px}
+  .bar .brand{width:100%}
+  .prompt{flex-wrap:wrap}
+  .prompt .copy{margin-left:48px}
+  .prompt .txt{font-size:17px}
+}
+@media print{
+  .bar,.noprint,.copy{display:none!important}
+  body{background:#fff}
+  .final{background:#fff;color:var(--ink)}
+  .final h2{color:var(--ink)}
+}
+
+.prompt pre.txt{white-space:pre-wrap;font-family:inherit;font-size:14.5px;font-weight:500;line-height:1.5;margin:6px 0 0;max-height:260px;overflow:auto;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:12px}
+ul.list{margin:10px 0;padding-left:20px} ul.list li{margin:4px 0}
+</style>
+</head>
+<body>
+
+<div class="bar noprint">
+  <div class="in">
+    <div class="brand">Personal Brand Intensive <span>·</span> Style Recipe</div>
+    <a class="btn primary" href="style-recipe-skill.zip" download>Download the skill</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+<header class="hero">
+  <span class="kicker">Day 3 · Editing day</span>
+  <h1>Reference reel → <em>Style Recipe</em></h1>
+  <p class="hand">turn the reels you love into your own edit recipe ✨</p>
+  <p class="lede">Give Claude the 2–3 reels whose editing you love. It studies them and writes a <b>style recipe</b>: the hook, pacing, captions, zooms, b-roll, sound, graphics and ending they have in common. Then it gives you a short brief you can paste into Studio or any editor.</p>
+  <div class="cta">
+    <a class="btn big" href="style-recipe-skill.zip" download>Download the skill</a>
+    <span class="note">Free · tiny zip · or use the <a href="STARTER-PROMPT.txt">starter prompt</a>, no install</span>
+  </div>
+</header>
+
+<section class="step">
+  <span class="num">Steps</span>
+  <h2>4 steps</h2>
+  <div class="time">About 10 minutes</div>
+  <ol class="how">
+    <li><b class="t">Download the skill</b>Tap <b>Download the skill</b> above. Keep the file zipped: <span class="path">style-recipe-skill.zip</span>. Rather not install anything? Skip to step 3 and use the starter prompt instead.</li>
+    <li><b class="t">Add it to Claude</b>In the Claude app, go to <b>Customize → Skills</b>, click <b>+</b>, then <b>Create skill → Upload a skill</b>, and pick the zip. If your sidebar shows <b>Plugins</b> instead: <b>Plugins → Add → Upload plugin</b>.<br><span class="note">Can't upload? Check <b>Settings → Capabilities</b> and switch on <b>Code execution and file creation</b> (it may be called <b>Create and edit files</b>). On a Team plan, your admin may need to allow skills.</span></li>
+    <li><b class="t">Give Claude your 2–3 reels</b>Start a new chat, copy the prompt below, and paste in your reel links or attach the video files. If Claude can't open a link (Instagram often blocks it), it will ask for the video file or 6–10 screenshots. On your phone: open the reel → share → Save, or screen-record it.</li>
+    <li><b class="t">Use your recipe</b>You get a <span class="path">STYLE-RECIPE.md</span> and an "apply this to my video" brief. Paste the brief into Studio or any editor along with your video. Next time, just type <b>Use my style recipe</b> and attach your new video.</li>
+  </ol>
+  <div class="tip"><b>Every line in your recipe is tagged</b> [seen], [estimated] or [ask], so you know what Claude saw and what you should double-check. Claude can't always hear audio, so sound is often [ask].</div>
+</section>
+
+<section class="step">
+  <span class="num">Prompts</span>
+  <h2>Copy, paste, done</h2>
+  <div class="time">Pick one</div>
+
+  <div class="prompt"><span class="n">A</span><div class="body"><div class="lbl">With the skill installed</div><p class="txt">Make me a style recipe from these 2–3 reference reels.</p></div><button class="btn copy" type="button">Copy</button></div>
+
+  <div class="prompt"><span class="n">B</span><div class="body"><div class="lbl">No skill? Use the starter prompt</div><pre class="txt">I&#x27;m attaching 2-3 reference reels whose editing style I love. Study them and write me a reusable STYLE RECIPE.
+
+How to get the reels:
+- If I give links and you can&#x27;t open the actual video, tell me straight away and ask me for the video file or 6-10 screenshots (first frame, 2-3 from the first 3 seconds, a few from the middle, the last frame).
+- If you can run code and have ffmpeg, use it to pull frames, count the cuts and measure the length.
+- Tell me in one line what you managed to get for each reel.
+
+For each reel, note:
+1. Hook: what happens in the first 2 seconds (first frame, hook text, movement, zoom).
+2. Pacing: length, cuts per 10 seconds, average shot length, are pauses cut out.
+3. Captions: size, weight, font feel, colour, position, how many words on screen at once, how they appear, which words get highlighted and how.
+4. Zooms and punch-ins: when and how strong.
+5. B-roll and screen recordings: how much, full screen or split, how long each stays.
+6. Sound: music energy, sound effects and when, silence. If you can&#x27;t hear the audio, say so. Don&#x27;t guess.
+7. On-screen graphics: arrows, stickers, emoji, lists, icons, screenshots.
+8. Ending and CTA: how it ends and what it asks for.
+
+Then write STYLE-RECIPE.md:
+- A short name for the style and one sentence that sums it up.
+- The 8 areas above, 2-5 bullets each, based on what the reels have IN COMMON. Where they differ, give me options.
+- Tag every bullet [seen], [estimated] or [ask] so I know what&#x27;s solid.
+- 3-5 Do rules and 2-3 Don&#x27;t rules.
+- Describe the technique only. Don&#x27;t copy anyone&#x27;s words, music, logo or footage.
+- Only use what&#x27;s in my references. Don&#x27;t add your own style ideas.
+
+Finally, give me an &quot;apply this to my video&quot; brief under 150 words that I can paste into Studio or any editor. Start it with &quot;Edit my video in this style:&quot; and end it with &quot;Keep my words and my face as they are. Don&#x27;t add anything not listed here.&quot;
+
+Keep the language simple. I&#x27;m not an editor.</pre></div><button class="btn copy" type="button">Copy</button></div>
+
+  <p class="note">Also as a plain file: <a href="STARTER-PROMPT.txt">STARTER-PROMPT.txt</a>. Works in any chat app that can see images or videos.</p>
+</section>
+
+<section class="step">
+  <span class="num">Inside</span>
+  <h2>What your recipe covers</h2>
+  <div class="time">8 parts, from what YOUR references have in common</div>
+  <div class="grid">
+    <div class="sk"><b>Hook</b><span>What happens in the first 2 seconds.</span></div>
+    <div class="sk"><b>Pacing</b><span>Cuts per 10 seconds and average shot length.</span></div>
+    <div class="sk"><b>Captions</b><span>Size, weight, position, words on screen, highlighted words.</span></div>
+    <div class="sk"><b>Zooms</b><span>When the punch-ins happen and how strong they are.</span></div>
+    <div class="sk"><b>B-roll</b><span>How much, full screen or split, how long each stays.</span></div>
+    <div class="sk"><b>Sound</b><span>Music moments and sound effects.</span></div>
+    <div class="sk"><b>Graphics</b><span>Arrows, stickers, emoji, lists, screenshots.</span></div>
+    <div class="sk"><b>Ending</b><span>How it ends and the call to action.</span></div>
+  </div>
+  <p>Plus a few <b>Do / Don't</b> rules and options where your references disagree. It describes the technique only. It never copies anyone's words, music or footage.</p>
+</section>
+
+<section class="step">
+  <span class="num">FAQ</span>
+  <h2>Questions</h2>
+  <details><summary>Claude says it can't open my link</summary><p>Totally normal, Instagram and TikTok block most downloads. Save the reel to your phone (or screen-record it) and attach the video. Screenshots work too: the first frame, 2–3 from the first 3 seconds, a few from the middle and the last frame.</p></details>
+  <details><summary>Can I use ChatGPT or another app?</summary><p>Yes. Use the starter prompt and attach screenshots or the video. Results depend on what that app can see.</p></details>
+  <details><summary>How many reels should I use?</summary><p>2–3. One reel is just a copy. Two or three show the pattern, and the pattern is your style.</p></details>
+  <details><summary>Is it the same as copying someone?</summary><p>No. The recipe describes techniques (pacing, caption size, where zooms land), not their words, music or footage. You make it yours with your own story.</p></details>
+</section>
+
+<section class="step final">
+  <span class="num">Next</span>
+  <h2>One more thing</h2>
+  <p>Want a library of done-for-you styles? That's coming in Hop.</p>
+</section>
+
+<div class="sign">
+  <div class="hand">Love, Vibha</div>
+  <p>@vibha.in.progress</p>
+</div>
+
+</main>
+<script>
+(function(){
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}
+    ta.remove();return ok;
+  }
+  function done(btn,ok){
+    btn.textContent=ok?'Copied ✓':'Select + copy';
+    if(ok)btn.classList.add('done');
+    setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done')},1800);
+  }
+  document.querySelectorAll('.prompt').forEach(function(p){
+    var btn=p.querySelector('.copy'), text=p.querySelector('.txt').textContent.trim();
+    btn.addEventListener('click',function(){
+      if(navigator.clipboard&&window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){done(btn,true)},function(){done(btn,fallbackCopy(text))});
+      }else{done(btn,fallbackCopy(text))}
+    });
+  });
+})();
+</script>
+</body>
+</html>

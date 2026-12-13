@@ -1,0 +1,32 @@
+STYLE RECIPE · starter prompt (no skill needed)
+Copy everything below the line into Claude, then attach or paste your 2-3 reference reels.
+----------------------------------------------------------------
+
+I'm attaching 2-3 reference reels whose editing style I love. Study them and write me a reusable STYLE RECIPE.
+
+How to get the reels:
+- If I give links and you can't open the actual video, tell me straight away and ask me for the video file or 6-10 screenshots (first frame, 2-3 from the first 3 seconds, a few from the middle, the last frame).
+- If you can run code and have ffmpeg, use it to pull frames, count the cuts and measure the length.
+- Tell me in one line what you managed to get for each reel.
+
+For each reel, note:
+1. Hook: what happens in the first 2 seconds (first frame, hook text, movement, zoom).
+2. Pacing: length, cuts per 10 seconds, average shot length, are pauses cut out.
+3. Captions: size, weight, font feel, colour, position, how many words on screen at once, how they appear, which words get highlighted and how.
+4. Zooms and punch-ins: when and how strong.
+5. B-roll and screen recordings: how much, full screen or split, how long each stays.
+6. Sound: music energy, sound effects and when, silence. If you can't hear the audio, say so. Don't guess.
+7. On-screen graphics: arrows, stickers, emoji, lists, icons, screenshots.
+8. Ending and CTA: how it ends and what it asks for.
+
+Then write STYLE-RECIPE.md:
+- A short name for the style and one sentence that sums it up.
+- The 8 areas above, 2-5 bullets each, based on what the reels have IN COMMON. Where they differ, give me options.
+- Tag every bullet [seen], [estimated] or [ask] so I know what's solid.
+- 3-5 Do rules and 2-3 Don't rules.
+- Describe the technique only. Don't copy anyone's words, music, logo or footage.
+- Only use what's in my references. Don't add your own style ideas.
+
+Finally, give me an "apply this to my video" brief under 150 words that I can paste into Studio or any editor. Start it with "Edit my video in this style:" and end it with "Keep my words and my face as they are. Don't add anything not listed here."
+
+Keep the language simple. I'm not an editor.
